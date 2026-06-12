@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erick ❤️ Yasmim</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    overflow-x:hidden;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:5rem;
+}
+
+.subtitle{
+    font-size:1.3rem;
+    margin-top:10px;
+}
+
+.heart{
+    font-size:70px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+.counter{
+    margin-top:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:20px;
+    font-size:1.3rem;
+}
+
+.message{
+    padding:80px 20px;
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+}
+
+.message h2{
+    font-family:'Great Vibes',cursive;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.message p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:rgba(0,0,0,0.2);
+}
+
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    border:none;
+    background:white;
+    color:#ff4f7b;
+    padding:15px 20px;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="heart">❤️</div>
+
+    <h1>Erick & Yasmim</h1>
+
+    <p class="subtitle">
+        Nossa história começou em 09/02/2016
+    </p>
+
+    <div class="counter">
+        <h3>Estamos juntos há:</h3>
+        <div id="contador"></div>
+    </div>
+</section>
+
+<section class="message">
+    <h2>Feliz Dia dos Namorados</h2>
+
+    <p>
+        Meu amor, cada dia ao seu lado é um presente.
+        Obrigado por compartilhar comigo momentos,
+        sonhos, conquistas e tantos sorrisos.
+        Você é a melhor parte da minha vida e
+        quero continuar construindo nossa história
+        por muitos e muitos anos.
+        ❤️
+    </p>
+</section>
+
+<footer>
+    Feito com amor para Yasmim ❤️
+</footer>
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵 Música
+</button>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const dataInicio = new Date("2016-02-09T00:00:00");
+
+function atualizarContador(){
+
+    const agora = new Date();
+
+    const diferenca = agora - dataInicio;
+
+    const dias = Math.floor(diferenca / (1000*60*60*24));
+
+    const anos = Math.floor(dias / 365);
+
+    const meses = Math.floor((dias % 365) / 30);
+
+    const diasRestantes = (dias % 365) % 30;
+
+    document.getElementById("contador").innerHTML =
+        `${anos} anos 💖 ${meses} meses 💖 ${diasRestantes} dias`;
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+const musica = document.getElementById("musica");
+
+function toggleMusic(){
+    if(musica.paused){
+        musica.play();
+    }else{
+        musica.pause();
+    }
+}
+</script>
+
+</body>
+</html>
